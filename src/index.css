@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&family=Dancing+Script:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 45 25% 97%;
+    --foreground: 240 10% 10%;
+
+    --card: 45 20% 95%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 45 25% 97%;
+    --popover-foreground: 240 10% 10%;
+
+    --primary: 240 10% 10%;
+    --primary-foreground: 45 25% 97%;
+
+    --secondary: 45 15% 92%;
+    --secondary-foreground: 240 10% 10%;
+
+    --muted: 45 12% 90%;
+    --muted-foreground: 240 5% 45%;
+
+    --accent: 35 20% 88%;
+    --accent-foreground: 240 10% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 45 15% 88%;
+    --input: 45 15% 88%;
+    --ring: 240 10% 10%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors - vibrant accents */
+    --cream: 45 25% 97%;
+    --cream-dark: 45 20% 93%;
+    --charcoal: 240 10% 12%;
+    
+    /* Vibrant accent colors */
+    --accent-coral: 12 90% 62%;
+    --accent-teal: 172 80% 45%;
+    --accent-purple: 265 85% 60%;
+    --accent-gold: 45 100% 55%;
+    --accent-pink: 330 85% 60%;
+    
+    --instagram-gradient-start: 37 100% 50%;
+    --instagram-gradient-end: 330 100% 50%;
+    --whatsapp: 142 70% 45%;
+    
+    /* Software brand colors */
+    --premiere-pro: 270 100% 40%;
+    --after-effects: 270 80% 50%;
+    --davinci: 0 100% 50%;
+    --filmora: 200 100% 50%;
+    --capcut: 0 0% 10%;
+  }
+
+  .dark {
+    --background: 240 15% 8%;
+    --foreground: 45 20% 95%;
+    --card: 240 12% 12%;
+    --card-foreground: 45 20% 95%;
+    --popover: 240 12% 12%;
+    --popover-foreground: 45 20% 95%;
+    --primary: 45 20% 95%;
+    --primary-foreground: 240 15% 8%;
+    --secondary: 240 10% 18%;
+    --secondary-foreground: 45 20% 95%;
+    --muted: 240 8% 22%;
+    --muted-foreground: 45 15% 65%;
+    --accent: 240 8% 25%;
+    --accent-foreground: 45 20% 95%;
+    --border: 240 8% 22%;
+    --input: 240 8% 22%;
+    --ring: 45 20% 95%;
+    
+    --cream: 240 15% 8%;
+    --cream-dark: 240 12% 12%;
+    --charcoal: 45 20% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .font-script {
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .pattern-x {
+    @apply text-muted-foreground/30 text-xs tracking-widest select-none;
+  }
+
+  .phone-mockup {
+    @apply relative bg-charcoal rounded-[2rem] p-2 shadow-2xl;
+  }
+
+  .phone-screen {
+    @apply rounded-[1.5rem] overflow-hidden aspect-[9/16] bg-black;
+  }
+
+  .decorative-line {
+    @apply h-px bg-foreground/20;
+  }
+
+  .gradient-instagram {
+    background: linear-gradient(45deg, 
+      hsl(var(--instagram-gradient-start)), 
+      hsl(330 100% 50%), 
+      hsl(270 100% 50%)
+    );
+  }
+
+  .gradient-whatsapp {
+    background: hsl(var(--whatsapp));
+  }
+
+  .software-logo {
+    @apply w-16 h-16 flex items-center justify-center p-2 overflow-hidden rounded-lg transition-transform duration-300 hover:scale-110;
+  }
+
+  .btn-contact {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-display font-bold tracking-tight;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-2;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .bg-charcoal {
+    background-color: hsl(var(--charcoal));
+  }
+
+  .text-cream {
+    color: hsl(var(--cream));
+  }
+
+  .bg-cream {
+    background-color: hsl(var(--cream));
+  }
+
+  .bg-cream-dark {
+    background-color: hsl(var(--cream-dark));
+  }
+}
