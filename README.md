@@ -108,6 +108,9 @@ A development-only tagging plugin that was used during project scaffolding has b
 Add a license file to this repo (e.g., `LICENSE` with MIT) and update this README accordingly.
 
 ---
+## Improvements
+- Improved README clarity
+- Better project explanation
 
 ## ✉️ Contact
 
